@@ -1,0 +1,1161 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TKM Global Trade | Grossiste Chine - Burkina (Tout Rendu à Ouaga)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body { background-color: #080808; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif; }
+    .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #f9e27d 50%, #aa7c11 100%); }
+    .gold-text { background: linear-gradient(135deg, #f9e27d, #d4af37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .card-bg { background-color: #131313; border: 1px solid #262626; }
+    .card-bg:hover { border-color: #d4af37; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-28">
+
+  <!-- 1. BARRE HORLOGES EN DIRECT & COMPTE À REBOURS DE GROUPAGE -->
+  <div class="bg-neutral-950 border-b border-yellow-600/30 text-[11px] py-1.5 px-3 flex flex-wrap justify-between items-center gap-2 text-gray-300">
+    <div class="flex items-center gap-3">
+      <span>🇧🇫 Ouaga : <strong id="clockOuaga" class="text-white">--:--</strong></span>
+      <span>🇨🇳 Chengdu : <strong id="clockChengdu" class="text-yellow-400">--:--</strong></span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-yellow-400 font-semibold">⏳ <span id="banniereDepart">Clôture Groupage</span> :</span>
+      <span id="countdownTimer" class="bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 px-2 py-0.5 rounded font-mono font-bold">--j --h --m --s</span>
+    </div>
+  </div>
+
+  <!-- 2. EN-TÊTE OFFICIEL TKM GLOBAL TRADE -->
+  <header class="bg-black/95 backdrop-blur border-b border-yellow-600/40 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h1 class="text-xl md:text-2xl font-extrabold tracking-wider gold-text">TKM GLOBAL TRADE</h1>
+        <p class="text-[11px] text-gray-400">IMPORT • SOURCING 1688 & PINDUODUO • PRIX RENDU À OUAGA</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="contactDirectHeader('22644531249')" class="bg-green-600 hover:bg-green-500 text-white text-xs font-bold px-2.5 py-2 rounded-lg flex items-center gap-1">
+          <i class="fab fa-whatsapp"></i> 🇧🇫 +226
+        </button>
+        <button onclick="contactDirectHeader('8618428670260')" class="gold-gradient text-black text-xs font-bold px-2.5 py-2 rounded-lg flex items-center gap-1">
+          <i class="fab fa-whatsapp"></i> 🇨🇳 +86
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. BARRE D'OUTILS RAPIDES : SUIVI DE COLIS & PAIEMENT FOURNISSEUR YUAN -->
+  <section class="max-w-6xl mx-auto px-4 pt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div class="card-bg rounded-2xl p-3.5 border border-yellow-500/30">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-yellow-400"><i class="fas fa-box-open mr-1"></i> Suivi de Colis / Groupage en direct</span>
+        <span class="text-[10px] text-gray-400">Ex: TKM-01 ou TKM-02</span>
+      </div>
+      <div class="flex gap-2">
+        <input id="trackingInput" type="text" value="TKM-01" placeholder="Code lot (ex: TKM-01)"
+          class="flex-1 bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-1.5 text-xs text-white uppercase" />
+        <button onclick="verifierSuiviColis()" class="gold-gradient text-black font-bold px-4 py-1.5 rounded-xl text-xs">
+          Suivre
+        </button>
+      </div>
+      <div id="trackingResult" class="mt-2.5 hidden"></div>
+    </div>
+
+    <div class="card-bg rounded-2xl p-3.5 border border-yellow-500/30">
+      <div class="flex justify-between items-center mb-1.5">
+        <span class="text-xs font-bold text-green-400"><i class="fas fa-yen-sign mr-1"></i> Payer un fournisseur chinois (Alipay / WeChat / 1688)</span>
+        <span class="text-[10px] text-yellow-400 font-bold" id="labelTauxServiceYuan">1 ¥ = 95 F</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mb-2">
+        <input id="yuanInput" type="number" placeholder="Montant en Yuan (¥)" oninput="calculerChangeYuan('yuan')"
+          class="bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-1.5 text-xs text-white" />
+        <input id="fcfaYuanInput" type="number" placeholder="Équivalent en FCFA" oninput="calculerChangeYuan('fcfa')"
+          class="bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-1.5 text-xs text-yellow-400 font-bold" />
+      </div>
+      <button onclick="demanderPaiementYuan()" class="w-full bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-600 py-1.5 rounded-xl text-[11px] font-semibold">
+        <i class="fab fa-whatsapp text-green-400 mr-1"></i> Payer mon fournisseur en Yuan via TKM
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. SÉLECTEUR DE TRANSPORT (ACTUALISE TOUS LES PRIX RENDU OUAGA) -->
+  <section class="max-w-6xl mx-auto px-4 pt-3">
+    <div class="card-bg rounded-2xl p-4 border border-yellow-500/40">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-3">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-yellow-400 font-bold">⚡ Prix Tout Compris (Douane + Transport inclus jusqu'à Ouaga)</span>
+          <h2 class="text-sm md:text-base font-bold text-white">Choisissez le mode d'expédition pour actualiser tous les prix :</h2>
+        </div>
+        <div class="grid grid-cols-2 gap-2 w-full md:w-auto bg-black p-1.5 rounded-xl border border-neutral-800">
+          <button id="btnModeAvion" onclick="changerModeTransportGlobal('avion')" class="gold-gradient text-black font-extrabold px-4 py-2 rounded-lg text-xs flex items-center justify-center gap-1.5">
+            ✈️ Avion Express (10-15j)
+          </button>
+          <button id="btnModeBateau" onclick="changerModeTransportGlobal('bateau')" class="bg-neutral-900 text-gray-300 font-bold px-4 py-2 rounded-lg text-xs flex items-center justify-center gap-1.5">
+            🚢 Bateau Éco (45-60j)
+          </button>
+        </div>
+      </div>
+      <div class="mt-2 flex flex-wrap justify-between gap-2 text-[11px] text-gray-400 border-t border-neutral-800 pt-2">
+        <span>✅ <strong>Zéro frais caché à l'arrivée à Ouagadougou</strong></span>
+        <span>📊 Base transport actuelle : <strong id="infoTarifActuel" class="text-yellow-400"></strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SIMULATEUR DE BUDGET -->
+  <section class="max-w-6xl mx-auto px-4 mt-3">
+    <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs font-semibold text-gray-300"><i class="fas fa-calculator text-yellow-400 mr-1"></i> Simulateur : Quel est votre capital de départ ?</span>
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="definirBudget(0)" class="budget-btn gold-gradient text-black font-bold px-3 py-1 rounded-lg text-xs">Tous</button>
+        <button onclick="definirBudget(50000)" class="budget-btn bg-neutral-800 text-gray-300 px-3 py-1 rounded-lg text-xs">50 000 F</button>
+        <button onclick="definirBudget(100000)" class="budget-btn bg-neutral-800 text-gray-300 px-3 py-1 rounded-lg text-xs">100 000 F</button>
+        <button onclick="definirBudget(250000)" class="budget-btn bg-neutral-800 text-gray-300 px-3 py-1 rounded-lg text-xs">250 000 F</button>
+        <button onclick="definirBudget(500000)" class="budget-btn bg-neutral-800 text-gray-300 px-3 py-1 rounded-lg text-xs">500 000 F</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RECHERCHE & 15 CATÉGORIES -->
+  <section class="max-w-6xl mx-auto px-4 mt-4 mb-5">
+    <div class="relative mb-3">
+      <i class="fas fa-search absolute left-3.5 top-3 text-gray-400"></i>
+      <input id="searchInput" type="text" placeholder="Rechercher un produit (écouteurs, sac, solaire, montre, mèche, moto...)" oninput="afficherProduits()"
+        class="w-full bg-neutral-900 border border-neutral-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-yellow-500" />
+    </div>
+    <div id="categoriesContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+  </section>
+
+  <!-- 7. GRILLE DU CATALOGUE PRODUITS -->
+  <section class="max-w-6xl mx-auto px-4">
+    <div id="produitsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- 8. SOURCING SUR MESURE -->
+  <section class="max-w-6xl mx-auto px-4 mt-10">
+    <div class="card-bg rounded-2xl p-5 border border-yellow-600/40">
+      <h3 class="text-lg font-bold gold-text mb-1"><i class="fas fa-camera mr-2"></i>Commande Sur-Mesure (Sourcing 1688 / Pinduoduo / Usines)</h3>
+      <p class="text-gray-400 text-xs mb-4">Vous cherchez un produit précis non listé ici ? Décrivez-le et envoyez-nous sa photo sur WhatsApp. Nous vérifions le prix d'usine en Chine.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-3">
+        <input id="customNom" type="text" placeholder="Nom ou description du produit *" class="bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-sm text-white" />
+        <input id="customQte" type="number" placeholder="Quantité souhaitée (ex: 50)" class="bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-sm text-white" />
+        <input id="customBudget" type="text" placeholder="Budget prévu en FCFA" class="bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-sm text-white" />
+      </div>
+      <button onclick="envoyerDemandeSurMesure()" class="gold-gradient text-black font-bold px-5 py-2.5 rounded-xl text-xs">
+        <i class="fab fa-whatsapp mr-1"></i> Envoyer la demande + Photo sur WhatsApp
+      </button>
+    </div>
+  </section>
+
+  <!-- 9. GARANTIES & QUESTIONS FRÉQUENTES -->
+  <section class="max-w-6xl mx-auto px-4 mt-8 mb-8">
+    <h3 class="text-base font-bold gold-text mb-3"><i class="fas fa-shield-halved mr-1"></i> Garanties & Fonctionnement TKM Global Trade</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+      <div class="card-bg p-4 rounded-xl">
+        <p class="font-bold text-yellow-400 mb-1">1. Comment se passe le paiement ?</p>
+        <p class="text-gray-300">Vous versez un <strong>acompte de 50 %</strong> à la commande (par Orange Money ou Moov Money) avec remise d'une <strong>Facture Proforma officielle</strong>. Les <strong>50 % restants</strong> sont payés à l'arrivée de votre marchandise à Ouagadougou.</p>
+      </div>
+      <div class="card-bg p-4 rounded-xl">
+        <p class="font-bold text-yellow-400 mb-1">2. Qui vérifie la qualité en Chine ?</p>
+        <p class="text-gray-300">Notre équipe basée à <strong>Chengdu (Chine)</strong> réceptionne, ouvre et filme vos produits avant l'expédition internationale pour éviter toute mauvaise surprise.</p>
+      </div>
+      <div class="card-bg p-4 rounded-xl">
+        <p class="font-bold text-yellow-400 mb-1">3. Où récupérer mon colis au Burkina ?</p>
+        <p class="text-gray-300">Retrait direct auprès de notre représentant à <strong>Ouagadougou (+226 44 53 12 49)</strong> ou expédition rapide par compagnie de transport vers <strong>Bobo-Dioulasso, Koudougou, Ouahigouya, Banfora...</strong></p>
+      </div>
+      <div class="card-bg p-4 rounded-xl">
+        <p class="font-bold text-yellow-400 mb-1">4. Les frais de douane sont-ils inclus ?</p>
+        <p class="text-gray-300">Oui ! Tous les prix affichés sur notre catalogue avec la mention <strong>"Rendu Ouaga"</strong> incluent déjà l'achat, le transport (Avion ou Bateau) et le dédouanement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOUTON FLOTTANT ADMIN MOBILE -->
+  <button onclick="ouvrirAdmin()" class="fixed bottom-20 right-4 bg-neutral-900/95 hover:bg-neutral-800 text-yellow-400 border border-yellow-500/60 px-3.5 py-2 rounded-full text-xs font-bold shadow-lg z-40">
+    ⚙️ Admin TKM
+  </button>
+
+  <!-- BARRE PANIER FLOTTANTE -->
+  <div id="cartBar" class="fixed bottom-0 left-0 right-0 bg-neutral-950 border-t-2 border-yellow-500 p-3.5 z-50 hidden">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div>
+        <p class="text-[11px] text-yellow-400 font-semibold" id="cartModeLabel">Mode : Avion (Rendu Ouaga)</p>
+        <p class="text-sm md:text-base font-bold text-white">
+          <span id="cartCount">0</span> lot(s) | Total : <span id="cartTotal" class="text-yellow-400">0</span> FCFA
+        </p>
+      </div>
+      <button onclick="ouvrirModalPanier()" class="gold-gradient text-black font-extrabold px-4 py-2.5 rounded-xl text-xs md:text-sm shadow-lg">
+        Finaliser sur WhatsApp <i class="fab fa-whatsapp ml-1"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL PANIER & ENVOI AUTOMATIQUE DES INFOS SUR WHATSAPP -->
+  <div id="cartModal" class="fixed inset-0 bg-black/85 z-50 hidden items-center justify-center p-4">
+    <div class="card-bg rounded-2xl max-w-lg w-full p-5 border border-yellow-500 max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-base font-bold gold-text">Bon de Commande & Envoi WhatsApp</h3>
+        <button onclick="fermerModalPanier()" class="text-gray-400 text-2xl">&times;</button>
+      </div>
+
+      <div id="cartItemsList" class="space-y-2 mb-3 text-xs"></div>
+
+      <div class="bg-black/70 border border-yellow-500/40 rounded-xl p-3 mb-3 text-xs space-y-1">
+        <div class="flex justify-between">
+          <span class="text-gray-400">Total Tout Rendu à Ouaga :</span>
+          <strong class="text-white" id="proformaTotal">0 FCFA</strong>
+        </div>
+        <div class="flex justify-between text-yellow-400">
+          <span>Acompte 50% à la commande (OM / Moov) :</span>
+          <strong id="proformaAcompte">0 FCFA</strong>
+        </div>
+        <div class="flex justify-between text-gray-300">
+          <span>Solde 50% à la livraison à Ouaga :</span>
+          <strong id="proformaSolde">0 FCFA</strong>
+        </div>
+        <div class="border-t border-neutral-800 pt-1.5 mt-1.5 flex justify-between text-green-400">
+          <span>💰 Votre bénéfice estimé à la revente :</span>
+          <strong>+<span id="cartProfit">0</span> FCFA</strong>
+        </div>
+      </div>
+
+      <div class="space-y-2 mb-3 text-xs">
+        <input id="clientNom" type="text" oninput="mettreAJourApercuMessageWhatsApp()" placeholder="Votre Nom & Prénom (ou Nom de Boutique) *" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-white" />
+        <input id="clientTel" type="tel" oninput="mettreAJourApercuMessageWhatsApp()" placeholder="Votre Numéro WhatsApp / Téléphone *" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-white" />
+        <input id="clientVille" type="text" oninput="mettreAJourApercuMessageWhatsApp()" placeholder="Ville & Quartier (ex: Ouaga - Karpala) *" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-white" />
+      </div>
+
+      <div class="mb-3">
+        <p class="text-[11px] text-gray-400 mb-1">📋 Aperçu du message qui s'affichera dans la discussion WhatsApp :</p>
+        <pre id="whatsappPreviewBox" class="bg-neutral-950 border border-neutral-800 rounded-xl p-2.5 text-[10px] text-green-300 whitespace-pre-wrap max-h-32 overflow-y-auto font-sans"></pre>
+      </div>
+
+      <div class="space-y-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="commanderSurWhatsApp('22644531249')" class="bg-green-600 hover:bg-green-500 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+            <i class="fab fa-whatsapp text-sm"></i> Envoyer au 🇧🇫 +226 44 53 12 49
+          </button>
+          <button onclick="commanderSurWhatsApp('8618428670260')" class="gold-gradient text-black font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+            <i class="fab fa-whatsapp text-sm"></i> Envoyer au 🇨🇳 +86 184 2867 0260
+          </button>
+        </div>
+        <button onclick="telechargerFactureProforma()" class="w-full bg-neutral-800 hover:bg-neutral-700 text-yellow-400 border border-yellow-500/40 font-bold py-2 rounded-xl text-xs">
+          🧾 Télécharger / Imprimer ma Facture Proforma (PDF)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN MOBILE (CODE PIN : 2260) -->
+  <div id="adminModal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-3">
+    <div class="card-bg rounded-2xl max-w-2xl w-full p-5 border border-yellow-500 max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4 border-b border-neutral-800 pb-2">
+        <h3 class="text-base font-bold gold-text">⚙️ Panneau Admin Mobile - TKM Global Trade</h3>
+        <button onclick="fermerAdmin()" class="text-gray-400 text-2xl">&times;</button>
+      </div>
+
+      <div class="bg-black/60 p-3.5 rounded-xl border border-yellow-600/30 mb-4">
+        <h4 class="text-xs font-bold text-yellow-400 uppercase mb-2">1. Tarifs Transport, Taux Yuan & Clôture Groupage</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mb-2.5">
+          <div>
+            <label class="text-gray-400 block mb-1">✈️ Avion (F/Kg)</label>
+            <input id="admPrixKgAvion" type="number" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white font-bold" />
+          </div>
+          <div>
+            <label class="text-gray-400 block mb-1">🚢 Bateau (F/CBM)</label>
+            <input id="admPrixCbmBateau" type="number" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white font-bold" />
+          </div>
+          <div>
+            <label class="text-gray-400 block mb-1">🇨🇳 1 ¥ Achat (F)</label>
+            <input id="admTauxYuan" type="number" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white font-bold" />
+          </div>
+          <div>
+            <label class="text-gray-400 block mb-1">💱 1 ¥ Change Client</label>
+            <input id="admTauxServiceYuan" type="number" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-green-400 font-bold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
+          <div>
+            <label class="text-gray-400 block mb-1">📢 Texte Compte à rebours</label>
+            <input id="admAnnonceDepart" type="text" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white" />
+          </div>
+          <div>
+            <label class="text-gray-400 block mb-1">⏳ Jours restants avant clôture</label>
+            <input id="admJoursRestants" type="number" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white" />
+          </div>
+        </div>
+        <button onclick="sauvegarderParametresTransport()" class="gold-gradient text-black font-bold px-4 py-2 rounded-lg text-xs w-full">
+          ✅ Enregistrer & Recalculer tous les prix Rendu Ouaga
+        </button>
+      </div>
+
+      <div class="bg-black/60 p-3.5 rounded-xl border border-neutral-800 mb-4">
+        <h4 class="text-xs font-bold text-blue-400 uppercase mb-2">2. Gérer le Suivi des Lots (Tracking Client)</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs mb-2">
+          <input id="admTrackCode" type="text" placeholder="Code Lot (ex: TKM-01)" class="bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white uppercase" />
+          <input id="admTrackNom" type="text" placeholder="Description (ex: Groupage Avion Mai)" class="bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white" />
+          <select id="admTrackEtape" class="bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white">
+            <option value="1">Étape 1 : Acheté en Chine</option>
+            <option value="2">Étape 2 : Vérifié à Chengdu</option>
+            <option value="3">Étape 3 : Au Cargo Guangzhou</option>
+            <option value="4">Étape 4 : En vol / En mer</option>
+            <option value="5">Étape 5 : Arrivé à Ouaga (Dispo)</option>
+          </select>
+        </div>
+        <button onclick="ajouterOuMajTracking()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-1.5 rounded-lg text-xs w-full">
+          📦 Enregistrer l'état de ce lot
+        </button>
+      </div>
+
+      <div class="bg-black/60 p-3.5 rounded-xl border border-neutral-800 mb-4">
+        <h4 class="text-xs font-bold text-green-400 uppercase mb-2">3. Ajouter un Produit au Catalogue</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-2">
+          <input id="newNom" type="text" placeholder="Nom du produit *" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
+          <select id="newCat" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white"></select>
+          <input id="newPrixYuan" type="number" step="0.1" placeholder="Prix d'achat Chine en Yuan (¥) *" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
+          <input id="newMargeFCFA" type="number" placeholder="Ta marge TKM par pièce (FCFA) *" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
+          <input id="newPoidsKg" type="number" step="0.01" placeholder="Poids 1 pièce en Kg (ex: 0.25) *" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
+          <input id="newVolumeCbm" type="number" step="0.0001" placeholder="Volume 1 pc en m³ (ex: 0.002)" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
+          <input id="newMoq" type="number" placeholder="Quantité minimum (ex: 10) *" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
+          <input id="newReventeOuaga" type="number" placeholder="Prix de revente moyen à Ouaga (FCFA) *" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div class="text-xs mb-2.5 space-y-2">
+          <input id="newVideoUrl" type="text" placeholder="🎥 Lien vidéo TikTok / Pinduoduo / YouTube (optionnel)" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
+          <label class="text-gray-400 block">📸 Photo du produit (depuis la galerie de ton téléphone ou lien) :</label>
+          <input id="newPhotoFile" type="file" accept="image/*" class="w-full text-xs text-gray-300" />
+          <input id="newPhotoUrl" type="text" placeholder="Ou colle un lien d'image (optionnel)" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <button onclick="ajouterProduitAdmin()" class="bg-green-600 hover:bg-green-500 text-white font-bold px-4 py-2 rounded-lg text-xs w-full">
+          ➕ Ajouter ce produit au catalogue
+        </button>
+      </div>
+
+      <div class="bg-black/60 p-3.5 rounded-xl border border-neutral-800 mb-4">
+        <h4 class="text-xs font-bold text-red-400 uppercase mb-2">4. Retirer des produits</h4>
+        <div id="adminListeProduits" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
+      </div>
+
+      <div class="bg-yellow-950/30 border border-yellow-500/50 p-3.5 rounded-xl text-center">
+        <button onclick="exporterSiteMisAJour()" class="gold-gradient text-black font-extrabold px-5 py-2.5 rounded-xl text-xs w-full">
+          📥 Télécharger le fichier du site mis à jour (index.html)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script id="mainScript">
+    const CATEGORIES = [
+      "Tous",
+      "🔥 Kits Business",
+      "📱 Téléphones & Accessoires",
+      "💻 Informatique & Gadgets",
+      "👟 Chaussures (H/F/Enfants)",
+      "👜 Sacs & Maroquinerie",
+      "👗 Vêtements & Mode",
+      "💇‍♀️ Mèches, Perruques & Beauté",
+      "⌚ Montres, Bijoux & Lunettes",
+      "☀️ Solaire & Énergie",
+      "🏠 Cuisine & Électroménager",
+      "🏍️ Pièces Moto, Auto & Outils",
+      "👶 Bébé, Enfants & Scolaire",
+      "🏋️ Sport, Santé & Bien-être",
+      "🎉 Déco, Mariage & Emballages"
+    ];
+
+    let CONFIG_TRANSPORT = JSON.parse(localStorage.getItem("tkm_config_v3")) || {
+      prixKgAvion: 6500,
+      prixCbmBateau: 165000,
+      tauxYuan: 90,
+      tauxServiceYuan: 95,
+      annonceDepart: "Clôture Groupage Avion #01",
+      dateClotureTimestamp: Date.now() + 3 * 24 * 60 * 60 * 1000
+    };
+
+    let LOTS_TRACKING = JSON.parse(localStorage.getItem("tkm_tracking_v3")) || {
+      "TKM-01": { nom: "Groupage Avion Express #01", etape: 4 },
+      "TKM-02": { nom: "Conteneur Groupage Bateau #02", etape: 2 }
+    };
+
+    let PRODUITS = JSON.parse(localStorage.getItem("tkm_produits_v3")) || [
+      {
+        id: 1,
+        nom: "Écouteurs Sans Fil Bluetooth Pro TWS",
+        categorie: "📱 Téléphones & Accessoires",
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+        videoUrl: "",
+        prixYuan: 11,
+        margeFCFA: 500,
+        poidsKg: 0.12,
+        volumeCbm: 0.0005,
+        moq: 10,
+        prixReventeOuaga: 4500,
+        groupageReserve: 35,
+        groupageObjectif: 50
+      },
+      {
+        id: 2,
+        nom: "Sac à Main Dame Chic + Bandoulière",
+        categorie: "👜 Sacs & Maroquinerie",
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80",
+        videoUrl: "",
+        prixYuan: 22,
+        margeFCFA: 900,
+        poidsKg: 0.45,
+        volumeCbm: 0.003,
+        moq: 10,
+        prixReventeOuaga: 8500,
+        groupageReserve: 20,
+        groupageObjectif: 30
+      },
+      {
+        id: 3,
+        nom: "Projecteur Solaire LED 100W + Panneau + Télécommande",
+        categorie: "☀️ Solaire & Énergie",
+        image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80",
+        videoUrl: "",
+        prixYuan: 48,
+        margeFCFA: 1800,
+        poidsKg: 1.6,
+        volumeCbm: 0.008,
+        moq: 5,
+        prixReventeOuaga: 16500,
+        groupageReserve: 18,
+        groupageObjectif: 25
+      },
+      {
+        id: 4,
+        nom: "Baskets Respirantes Tendance (Pointures 39-44)",
+        categorie: "👟 Chaussures (H/F/Enfants)",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+        videoUrl: "",
+        prixYuan: 25,
+        margeFCFA: 1000,
+        poidsKg: 0.55,
+        volumeCbm: 0.004,
+        moq: 10,
+        prixReventeOuaga: 9000,
+        groupageReserve: 40,
+        groupageObjectif: 50
+      },
+      {
+        id: 5,
+        nom: "Montre Connectée SmartWatch Ultra + 2 Bracelets",
+        categorie: "⌚ Montres, Bijoux & Lunettes",
+        image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80",
+        videoUrl: "",
+        prixYuan: 18,
+        margeFCFA: 700,
+        poidsKg: 0.18,
+        volumeCbm: 0.0008,
+        moq: 10,
+        prixReventeOuaga: 6500,
+        groupageReserve: 28,
+        groupageObjectif: 50
+      },
+      {
+        id: 6,
+        nom: "🔥 Kit Démarrage Accessoires Téléphone (60 pièces assorties)",
+        categorie: "🔥 Kits Business",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+        videoUrl: "",
+        prixYuan: 390,
+        margeFCFA: 10000,
+        poidsKg: 3.5,
+        volumeCbm: 0.02,
+        moq: 1,
+        prixReventeOuaga: 135000,
+        groupageReserve: 7,
+        groupageObjectif: 10
+      }
+    ];
+
+    let modeTransportGlobal = "avion";
+    let categorieActive = "Tous";
+    let budgetActif = 0;
+    let panier = {};
+
+    function formaterFCFA(n) {
+      return Math.round(n).toLocaleString("fr-FR");
+    }
+
+    function envoyerVersWhatsApp(numero, texteMessage) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texteMessage).catch(() => {});
+      }
+      const url = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(texteMessage)}`;
+      window.location.href = url;
+    }
+
+    function contactDirectHeader(numero) {
+      const msg = `Bonjour *TKM Global Trade* 👋,\nJe visite actuellement votre catalogue en ligne et je souhaite avoir des informations pour passer une commande en gros.`;
+      envoyerVersWhatsApp(numero, msg);
+    }
+
+    function mettreAJourTemps() {
+      const now = new Date();
+      document.getElementById("clockOuaga").textContent = now.toLocaleTimeString("fr-FR", { timeZone: "Africa/Ouagadougou", hour: "2-digit", minute: "2-digit" });
+      document.getElementById("clockChengdu").textContent = now.toLocaleTimeString("fr-FR", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit" });
+
+      const diff = Math.max(0, CONFIG_TRANSPORT.dateClotureTimestamp - Date.now());
+      const j = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("countdownTimer").textContent = `${j}j ${h}h ${m}m ${s}s`;
+    }
+    setInterval(mettreAJourTemps, 1000);
+    mettreAJourTemps();
+
+    function verifierSuiviColis() {
+      const code = document.getElementById("trackingInput").value.trim().toUpperCase();
+      const box = document.getElementById("trackingResult");
+      const lot = LOTS_TRACKING[code];
+
+      box.classList.remove("hidden");
+      if (!lot) {
+        box.innerHTML = `<p class="text-xs text-red-400">Code lot introuvable. Essayez <strong>TKM-01</strong> ou <strong>TKM-02</strong>, ou contactez-nous sur WhatsApp.</p>`;
+        return;
+      }
+
+      const etapes = ["1. Acheté", "2. Vérifié Chengdu", "3. Cargo Chine", "4. En Transit", "5. Dispo Ouaga"];
+      let barreHtml = `<p class="text-xs font-bold text-white mb-2">📦 ${code} — ${lot.nom}</p><div class="grid grid-cols-5 gap-1 text-[10px] text-center">`;
+      etapes.forEach((nomEtape, index) => {
+        const num = index + 1;
+        const valide = num <= lot.etape;
+        barreHtml += `
+          <div class="p-1.5 rounded-lg border ${valide ? 'bg-green-950/80 border-green-500 text-green-300 font-bold' : 'bg-neutral-900 border-neutral-800 text-gray-500'}">
+            ${valide ? '✅' : '⏳'}<br>${nomEtape}
+          </div>
+        `;
+      });
+      barreHtml += `</div>`;
+      box.innerHTML = barreHtml;
+    }
+
+    function calculerChangeYuan(source) {
+      const taux = CONFIG_TRANSPORT.tauxServiceYuan || 95;
+      const yuanEl = document.getElementById("yuanInput");
+      const fcfaEl = document.getElementById("fcfaYuanInput");
+
+      if (source === "yuan") {
+        const y = parseFloat(yuanEl.value) || 0;
+        fcfaEl.value = y > 0 ? Math.ceil((y * taux) / 50) * 50 : "";
+      } else {
+        const f = parseFloat(fcfaEl.value) || 0;
+        yuanEl.value = f > 0 ? (f / taux).toFixed(1) : "";
+      }
+    }
+
+    function demanderPaiementYuan() {
+      const y = document.getElementById("yuanInput").value || "0";
+      const f = document.getElementById("fcfaYuanInput").value || "0";
+      const msg = `💱 *DEMANDE DE PAIEMENT FOURNISSEUR EN YUAN (RMB)* 💱\n\nBonjour TKM Global Trade,\nJe souhaite faire payer mon fournisseur en Chine :\n• *Montant en Yuan :* ${y} ¥ (RMB)\n• *Équivalent en FCFA :* ${formaterFCFA(f)} FCFA\n• *Taux appliqué :* 1 ¥ = ${CONFIG_TRANSPORT.tauxServiceYuan || 95} FCFA\n\nMerci de m'indiquer le numéro Orange Money / Moov Money pour effectuer le dépôt.`;
+      envoyerVersWhatsApp("8618428670260", msg);
+    }
+
+    function calculerPrixRenduOuaga(p, estSuperGros = false) {
+      const coutAchatFCFA = p.prixYuan * CONFIG_TRANSPORT.tauxYuan;
+      const marge = estSuperGros ? Math.round(p.margeFCFA * 0.8) : p.margeFCFA;
+      const coutTransport = modeTransportGlobal === "avion"
+        ? p.poidsKg * CONFIG_TRANSPORT.prixKgAvion
+        : p.volumeCbm * CONFIG_TRANSPORT.prixCbmBateau;
+
+      return Math.ceil((coutAchatFCFA + marge + coutTransport) / 50) * 50;
+    }
+
+    function initialiserCategories() {
+      const cont = document.getElementById("categoriesContainer");
+      const selectAdmin = document.getElementById("newCat");
+      cont.innerHTML = "";
+      selectAdmin.innerHTML = "";
+
+      CATEGORIES.forEach(cat => {
+        const actif = cat === categorieActive;
+        cont.innerHTML += `
+          <button onclick="filtrerCategorie('${cat.replace(/'/g, "\\'")}')"
+            class="${actif ? 'gold-gradient text-black font-bold' : 'bg-neutral-900 text-gray-300 border border-neutral-800'} px-3.5 py-2 rounded-xl text-xs whitespace-nowrap">
+            ${cat}
+          </button>
+        `;
+        if (cat !== "Tous") {
+          selectAdmin.innerHTML += `<option value="${cat}">${cat}</option>`;
+        }
+      });
+    }
+
+    function filtrerCategorie(cat) {
+      categorieActive = cat;
+      initialiserCategories();
+      afficherProduits();
+    }
+
+    function changerModeTransportGlobal(mode) {
+      modeTransportGlobal = mode;
+      const btnAvion = document.getElementById("btnModeAvion");
+      const btnBateau = document.getElementById("btnModeBateau");
+
+      if (mode === "avion") {
+        btnAvion.className = "gold-gradient text-black font-extrabold px-4 py-2 rounded-lg text-xs flex items-center justify-center gap-1.5";
+        btnBateau.className = "bg-neutral-900 text-gray-300 font-bold px-4 py-2 rounded-lg text-xs flex items-center justify-center gap-1.5";
+        document.getElementById("infoTarifActuel").textContent = `Avion (${formaterFCFA(CONFIG_TRANSPORT.prixKgAvion)} FCFA/Kg inclus)`;
+        document.getElementById("cartModeLabel").textContent = "Mode : ✈️ Avion Express (Rendu Ouaga)";
+      } else {
+        btnBateau.className = "gold-gradient text-black font-extrabold px-4 py-2 rounded-lg text-xs flex items-center justify-center gap-1.5";
+        btnAvion.className = "bg-neutral-900 text-gray-300 font-bold px-4 py-2 rounded-lg text-xs flex items-center justify-center gap-1.5";
+        document.getElementById("infoTarifActuel").textContent = `Bateau (${formaterFCFA(CONFIG_TRANSPORT.prixCbmBateau)} FCFA/m³ inclus)`;
+        document.getElementById("cartModeLabel").textContent = "Mode : 🚢 Bateau Éco (Rendu Ouaga)";
+      }
+      afficherProduits();
+      mettreAJourPanierUI();
+    }
+
+    function definirBudget(montant) {
+      budgetActif = montant;
+      document.querySelectorAll(".budget-btn").forEach(btn => {
+        if ((montant === 0 && btn.textContent === "Tous") || btn.textContent.replace(/\s/g, "").includes(String(montant))) {
+          btn.className = "budget-btn gold-gradient text-black font-bold px-3 py-1 rounded-lg text-xs";
+        } else {
+          btn.className = "budget-btn bg-neutral-800 text-gray-300 px-3 py-1 rounded-lg text-xs";
+        }
+      });
+      afficherProduits();
+    }
+
+    function afficherProduits() {
+      document.getElementById("banniereDepart").textContent = CONFIG_TRANSPORT.annonceDepart;
+      document.getElementById("labelTauxServiceYuan").textContent = `1 ¥ = ${CONFIG_TRANSPORT.tauxServiceYuan || 95} F`;
+      const recherche = document.getElementById("searchInput").value.toLowerCase();
+      const grille = document.getElementById("produitsGrid");
+      grille.innerHTML = "";
+
+      const produitsFiltres = PRODUITS.filter(p => {
+        const matchCat = categorieActive === "Tous" || p.categorie === categorieActive;
+        const matchSearch = p.nom.toLowerCase().includes(recherche) || p.categorie.toLowerCase().includes(recherche);
+        const prixDemiGros = calculerPrixRenduOuaga(p, false);
+        const matchBudget = budgetActif === 0 || (prixDemiGros * p.moq <= budgetActif);
+        return matchCat && matchSearch && matchBudget;
+      });
+
+      if (produitsFiltres.length === 0) {
+        grille.innerHTML = `<div class="col-span-full text-center py-10 text-gray-400 text-sm">Aucun produit trouvé pour ce filtre.</div>`;
+        return;
+      }
+
+      produitsFiltres.forEach(p => {
+        const prixDemiGros = calculerPrixRenduOuaga(p, false);
+        const prixSuperGros = calculerPrixRenduOuaga(p, true);
+        const gainUnitaire = Math.max(0, p.prixReventeOuaga - prixDemiGros);
+        const gainLotMin = gainUnitaire * p.moq;
+
+        let blocBudget = "";
+        if (budgetActif > 0) {
+          const qtePossible = Math.floor(budgetActif / prixDemiGros);
+          const gainBudget = qtePossible * gainUnitaire;
+          blocBudget = `
+            <div class="bg-yellow-500/10 border border-yellow-500/40 rounded-lg p-2 mb-2 text-[11px] text-yellow-300">
+              💡 Avec <strong>${formaterFCFA(budgetActif)} F</strong> : vous avez <strong>${qtePossible} pcs</strong> rendues Ouaga ➔ Gain : <strong>+${formaterFCFA(gainBudget)} F</strong>
+            </div>
+          `;
+        }
+
+        const boutonVideo = p.videoUrl
+          ? `<a href="${p.videoUrl}" target="_blank" class="absolute bottom-2 left-2 bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1 shadow">
+               <i class="fas fa-play"></i> Voir vidéo réelle
+             </a>`
+          : `<button onclick="demanderVideoProduit('${p.nom.replace(/'/g, "\\'")}')" class="absolute bottom-2 left-2 bg-black/80 hover:bg-black text-yellow-400 border border-yellow-500/40 text-[10px] font-semibold px-2 py-0.5 rounded flex items-center gap-1">
+               🎥 Vidéo sur demande
+             </button>`;
+
+        const pctGroupage = Math.min(100, Math.round(((p.groupageReserve || 20) / (p.groupageObjectif || 50)) * 100));
+
+        grille.innerHTML += `
+          <div class="card-bg rounded-2xl overflow-hidden flex flex-col justify-between transition">
+            <div>
+              <div class="relative h-48 bg-neutral-900">
+                <img src="${p.image}" alt="${p.nom}" class="w-full h-full object-cover" />
+                <span class="absolute top-2.5 left-2.5 bg-black/85 text-yellow-400 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-yellow-500/40">
+                  ${p.categorie}
+                </span>
+                ${boutonVideo}
+                <span class="absolute bottom-2 right-2 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                  ${modeTransportGlobal === 'avion' ? '✈️ Rendu Ouaga' : '🚢 Rendu Ouaga'}
+                </span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-white text-sm mb-2 leading-snug">${p.nom}</h3>
+
+                <div class="grid grid-cols-2 gap-2 bg-black/60 p-2.5 rounded-xl border border-neutral-800 mb-2.5 text-xs">
+                  <div>
+                    <p class="text-gray-400 text-[10px]">Demi-gros (${p.moq}+ pcs)</p>
+                    <p class="text-yellow-400 font-extrabold text-sm">${formaterFCFA(prixDemiGros)} F</p>
+                  </div>
+                  <div class="border-l border-neutral-800 pl-2">
+                    <p class="text-gray-400 text-[10px]">Super-gros (50+ pcs)</p>
+                    <p class="text-green-400 font-extrabold text-sm">${formaterFCFA(prixSuperGros)} F</p>
+                  </div>
+                </div>
+
+                ${blocBudget}
+
+                <div class="text-[11px] text-gray-300 space-y-1 mb-3">
+                  <p>🏷️ <strong>Revente moyenne à Ouaga :</strong> ~${formaterFCFA(p.prixReventeOuaga)} F/pc</p>
+                  <p class="text-green-400">💰 <strong>Votre bénéfice (${p.moq} pcs) :</strong> +${formaterFCFA(gainLotMin)} FCFA</p>
+                </div>
+
+                <div class="mb-2">
+                  <div class="flex justify-between text-[10px] text-gray-400 mb-1">
+                    <span>📦 Carton groupé en cours</span>
+                    <span class="text-yellow-400 font-bold">${p.groupageReserve || 20}/${p.groupageObjectif || 50} réservés</span>
+                  </div>
+                  <div class="w-full bg-neutral-800 rounded-full h-1.5">
+                    <div class="gold-gradient h-1.5 rounded-full" style="width: ${pctGroupage}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 pt-0 space-y-2">
+              <div class="flex items-center gap-1.5">
+                <input id="qte-${p.id}" type="number" min="${p.moq}" value="${p.moq}"
+                  class="w-14 bg-neutral-900 border border-neutral-700 rounded-xl px-1.5 py-2 text-center text-xs text-white font-bold" />
+                <button onclick="commanderProduitDirectWhatsApp(${p.id})" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-extrabold py-2 px-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
+                  <i class="fab fa-whatsapp text-sm"></i> Commander sur WhatsApp
+                </button>
+                <button onclick="ajouterAuPanier(${p.id})" title="Ajouter au panier" class="gold-gradient text-black font-extrabold py-2 px-2.5 rounded-xl text-xs">
+                  <i class="fas fa-cart-plus"></i>
+                </button>
+              </div>
+              <button onclick="copierModeRevendeur(${p.id})" class="w-full bg-neutral-900 hover:bg-neutral-800 text-gray-300 border border-neutral-700 py-1.5 rounded-xl text-[11px]">
+                📲 Copier fiche revendeur (pour Statut WhatsApp)
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function commanderProduitDirectWhatsApp(id) {
+      const p = PRODUITS.find(x => x.id === id);
+      if (!p) return;
+      const qte = Math.max(p.moq, parseInt(document.getElementById(`qte-${id}`).value) || p.moq);
+      const estSuperGros = qte >= 50;
+      const prixUnitaire = calculerPrixRenduOuaga(p, estSuperGros);
+      const sousTotal = prixUnitaire * qte;
+      const acompte = Math.round(sousTotal * 0.5);
+      const solde = sousTotal - acompte;
+      const beneficeEstime = Math.max(0, (p.prixReventeOuaga - prixUnitaire) * qte);
+      const refCmd = "TKM-" + Date.now().toString().slice(-5);
+      const dateStr = new Date().toLocaleDateString("fr-FR");
+      const labelTransport = modeTransportGlobal === "avion"
+        ? "✈️ Avion Express (10-15 jours) — Tout Rendu à Ouaga"
+        : "🚢 Bateau Éco (45-60 jours) — Tout Rendu à Ouaga";
+
+      let msg = `🧾 *NOUVELLE COMMANDE - TKM GLOBAL TRADE*\n`;
+      msg += `🔖 *Réf :* #${refCmd} | 📅 *Date :* ${dateStr}\n\n`;
+      msg += `📦 *PRODUIT COMMANDÉ :*\n`;
+      msg += `• *Article :* ${p.nom}\n`;
+      msg += `• *Catégorie :* ${p.categorie}\n`;
+      msg += `• *Quantité :* ${qte} pièces (${estSuperGros ? "Tarif Super-Gros 50+" : "Tarif Demi-Gros"})\n`;
+      msg += `• *Prix Unitaire Rendu Ouaga :* ${formaterFCFA(prixUnitaire)} FCFA\n`;
+      msg += `• *Mode d'envoi :* ${labelTransport}\n\n`;
+      msg += `💰 *RÉCAPITULATIF FINANCIER :*\n`;
+      msg += `• *TOTAL TOUT RENDU À OUAGA : ${formaterFCFA(sousTotal)} FCFA*\n`;
+      msg += `• *Acompte 50% à la commande :* ${formaterFCFA(acompte)} FCFA\n`;
+      msg += `• *Solde 50% à la réception à Ouaga :* ${formaterFCFA(solde)} FCFA\n`;
+      msg += `• 📈 *Bénéfice revente estimé :* +${formaterFCFA(beneficeEstime)} FCFA\n\n`;
+      msg += `✅ *Bonjour TKM Global Trade, je souhaite valider cette commande. Merci de m'indiquer le numéro Orange Money / Moov Money pour verser l'acompte.*`;
+
+      envoyerVersWhatsApp("22644531249", msg);
+    }
+
+    function demanderVideoProduit(nomProduit) {
+      const msg = `🎥 *DEMANDE DE VIDÉO PRODUIT - TKM GLOBAL TRADE*\n\nBonjour, pouvez-vous m'envoyer la vidéo réelle du produit suivant :\n👉 *${nomProduit}*\n\nMerci !`;
+      envoyerVersWhatsApp("8618428670260", msg);
+    }
+
+    function copierModeRevendeur(id) {
+      const p = PRODUITS.find(x => x.id === id);
+      const texte = `✨ *DISPONIBLE SUR COMMANDE : ${p.nom}* ✨\n\n✅ Qualité supérieure vérifiée\n💰 *Prix : ${formaterFCFA(p.prixReventeOuaga)} FCFA*\n📍 Livraison à Ouagadougou\n\n📲 Écrivez-moi en privé pour réserver votre pièce !`;
+      navigator.clipboard.writeText(texte).then(() => {
+        alert("✅ Fiche revendeur copiée ! Collez-la sur votre Statut WhatsApp avec la photo du produit.");
+      });
+    }
+
+    function ajouterAuPanier(id) {
+      const p = PRODUITS.find(x => x.id === id);
+      const qte = Math.max(p.moq, parseInt(document.getElementById(`qte-${id}`).value) || p.moq);
+      panier[id] = (panier[id] || 0) + qte;
+      mettreAJourPanierUI();
+    }
+
+    function supprimerDuPanier(id) {
+      delete panier[id];
+      mettreAJourPanierUI();
+      ouvrirModalPanier();
+    }
+
+    function calculerInfosPanier() {
+      let totalLots = 0, totalFCFA = 0, totalProfit = 0;
+      for (const [id, qte] of Object.entries(panier)) {
+        const p = PRODUITS.find(x => x.id === parseInt(id));
+        if (!p) continue;
+        const prixUnitaire = calculerPrixRenduOuaga(p, qte >= 50);
+        totalLots++;
+        totalFCFA += prixUnitaire * qte;
+        totalProfit += Math.max(0, (p.prixReventeOuaga - prixUnitaire) * qte);
+      }
+      return { totalLots, totalFCFA, totalProfit };
+    }
+
+    function mettreAJourPanierUI() {
+      const { totalLots, totalFCFA } = calculerInfosPanier();
+      const bar = document.getElementById("cartBar");
+      if (totalLots > 0) {
+        bar.classList.remove("hidden");
+        document.getElementById("cartCount").textContent = totalLots;
+        document.getElementById("cartTotal").textContent = formaterFCFA(totalFCFA);
+      } else {
+        bar.classList.add("hidden");
+        fermerModalPanier();
+      }
+    }
+
+    function construireMessageCommandePanier() {
+      const nom = document.getElementById("clientNom").value.trim() || "À préciser";
+      const tel = document.getElementById("clientTel").value.trim() || "À préciser";
+      const ville = document.getElementById("clientVille").value.trim() || "Ouagadougou";
+      const { totalFCFA, totalProfit } = calculerInfosPanier();
+      const acompte = Math.round(totalFCFA * 0.5);
+      const solde = totalFCFA - acompte;
+      const refCmd = "TKM-" + Date.now().toString().slice(-5);
+      const dateStr = new Date().toLocaleDateString("fr-FR");
+      const labelTransport = modeTransportGlobal === "avion"
+        ? "✈️ Avion Express (10-15j) — Tout Rendu à Ouaga"
+        : "🚢 Bateau Éco (45-60j) — Tout Rendu à Ouaga";
+
+      let msg = `🧾 *BON DE COMMANDE OFFICIEL - TKM GLOBAL TRADE*\n`;
+      msg += `🔖 *Réf :* #${refCmd} | 📅 *Date :* ${dateStr}\n\n`;
+      msg += `👤 *INFORMATIONS CLIENT :*\n`;
+      msg += `• Nom : ${nom}\n`;
+      msg += `• Tél : ${tel}\n`;
+      msg += `• Ville/Quartier : ${ville}\n\n`;
+      msg += `🚚 *EXPÉDITION CHOISIE :*\n`;
+      msg += `• ${labelTransport}\n\n`;
+      msg += `📦 *DÉTAIL DES ARTICLES COMMANDÉS :*\n`;
+
+      let index = 1;
+      for (const [id, qte] of Object.entries(panier)) {
+        const p = PRODUITS.find(x => x.id === parseInt(id));
+        if (!p) continue;
+        const estSuperGros = qte >= 50;
+        const prixUnitaire = calculerPrixRenduOuaga(p, estSuperGros);
+        const sousTotal = prixUnitaire * qte;
+        msg += `${index}. *${p.nom}*\n`;
+        msg += `   • Catégorie : ${p.categorie}\n`;
+        msg += `   • Quantité : *${qte} pcs* (${estSuperGros ? "Super-Gros" : "Demi-Gros"})\n`;
+        msg += `   • P.U Rendu Ouaga : ${formaterFCFA(prixUnitaire)} FCFA\n`;
+        msg += `   • Sous-total : *${formaterFCFA(sousTotal)} FCFA*\n`;
+        index++;
+      }
+
+      msg += `\n💰 *RÉCAPITULATIF FINANCIER :*\n`;
+      msg += `• *TOTAL TOUT RENDU À OUAGA : ${formaterFCFA(totalFCFA)} FCFA*\n`;
+      msg += `• *Acompte 50% à la commande : ${formaterFCFA(acompte)} FCFA*\n`;
+      msg += `• *Solde 50% à la réception à Ouaga : ${formaterFCFA(solde)} FCFA*\n`;
+      msg += `• 📈 *Bénéfice revente estimé : +${formaterFCFA(totalProfit)} FCFA*\n\n`;
+      msg += `✅ *Bonjour TKM Global Trade, voici ma commande complète. Merci de me confirmer le numéro Orange Money / Moov Money pour le paiement de l'acompte.*`;
+
+      return msg;
+    }
+
+    function mettreAJourApercuMessageWhatsApp() {
+      const box = document.getElementById("whatsappPreviewBox");
+      if (box) {
+        box.textContent = construireMessageCommandePanier();
+      }
+    }
+
+    function ouvrirModalPanier() {
+      const liste = document.getElementById("cartItemsList");
+      liste.innerHTML = "";
+      const { totalFCFA, totalProfit } = calculerInfosPanier();
+      const acompte = Math.round(totalFCFA * 0.5);
+      const solde = totalFCFA - acompte;
+
+      for (const [id, qte] of Object.entries(panier)) {
+        const p = PRODUITS.find(x => x.id === parseInt(id));
+        if (!p) continue;
+        const prixUnitaire = calculerPrixRenduOuaga(p, qte >= 50);
+        liste.innerHTML += `
+          <div class="flex justify-between items-center bg-black/60 p-2.5 rounded-xl border border-neutral-800">
+            <div>
+              <p class="font-bold text-white">${p.nom}</p>
+              <p class="text-gray-400">${qte} pcs × ${formaterFCFA(prixUnitaire)} F = <span class="text-yellow-400 font-bold">${formaterFCFA(qte * prixUnitaire)} FCFA</span></p>
+            </div>
+            <button onclick="supprimerDuPanier(${p.id})" class="text-red-400 px-2"><i class="fas fa-trash"></i></button>
+          </div>
+        `;
+      }
+
+      document.getElementById("proformaTotal").textContent = `${formaterFCFA(totalFCFA)} FCFA`;
+      document.getElementById("proformaAcompte").textContent = `${formaterFCFA(acompte)} FCFA`;
+      document.getElementById("proformaSolde").textContent = `${formaterFCFA(solde)} FCFA`;
+      document.getElementById("cartProfit").textContent = formaterFCFA(totalProfit);
+
+      mettreAJourApercuMessageWhatsApp();
+
+      document.getElementById("cartModal").classList.remove("hidden");
+      document.getElementById("cartModal").classList.add("flex");
+    }
+
+    function fermerModalPanier() {
+      document.getElementById("cartModal").classList.add("hidden");
+      document.getElementById("cartModal").classList.remove("flex");
+    }
+
+    function commanderSurWhatsApp(numeroChoisi) {
+      const numero = numeroChoisi || "22644531249";
+      const msg = construireMessageCommandePanier();
+      envoyerVersWhatsApp(numero, msg);
+    }
+
+    function telechargerFactureProforma() {
+      const nom = document.getElementById("clientNom").value.trim() || "Client Grossiste";
+      const tel = document.getElementById("clientTel").value.trim() || "Non renseigné";
+      const ville = document.getElementById("clientVille").value.trim() || "Ouagadougou";
+      const { totalFCFA } = calculerInfosPanier();
+      const acompte = Math.round(totalFCFA * 0.5);
+      const solde = totalFCFA - acompte;
+      const numFacture = "TKM-" + Date.now().toString().slice(-5);
+      const dateStr = new Date().toLocaleDateString("fr-FR");
+      const modeLabel = modeTransportGlobal === "avion" ? "Avion Express (10-15j) - Rendu Ouaga" : "Bateau Éco (45-60j) - Rendu Ouaga";
+
+      let lignesHtml = "";
+      for (const [id, qte] of Object.entries(panier)) {
+        const p = PRODUITS.find(x => x.id === parseInt(id));
+        if (!p) continue;
+        const prixU = calculerPrixRenduOuaga(p, qte >= 50);
+        lignesHtml += `
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #333;">${p.nom}</td>
+            <td style="padding:8px;border-bottom:1px solid #333;text-align:center;">${qte}</td>
+            <td style="padding:8px;border-bottom:1px solid #333;text-align:right;">${formaterFCFA(prixU)} F</td>
+            <td style="padding:8px;border-bottom:1px solid #333;text-align:right;font-weight:bold;">${formaterFCFA(prixU * qte)} F</td>
+          </tr>
+        `;
+      }
+
+      const win = window.open("", "_blank");
+      win.document.write(`
+        <html><head><title>Facture Proforma ${numFacture}</title></head>
+        <body style="font-family:Arial,sans-serif;background:#111;color:#fff;padding:24px;max-width:700px;margin:auto;">
+          <div style="border:2px solid #d4af37;border-radius:12px;padding:20px;background:#181818;">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4af37;padding-bottom:12px;margin-bottom:16px;">
+              <div>
+                <h1 style="margin:0;color:#d4af37;font-size:22px;">TKM GLOBAL TRADE</h1>
+                <p style="margin:4px 0 0;font-size:12px;color:#aaa;">Import • Export • Sourcing Chine (Chengdu) ↔ Burkina (Ouaga)</p>
+                <p style="margin:2px 0 0;font-size:12px;color:#aaa;">WhatsApp : +226 44 53 12 49 / +86 184 2867 0260</p>
+              </div>
+              <div style="text-align:right;">
+                <h2 style="margin:0;color:#fff;font-size:16px;">FACTURE PROFORMA</h2>
+                <p style="margin:4px 0 0;font-size:12px;color:#d4af37;">N° ${numFacture}</p>
+                <p style="margin:2px 0 0;font-size:12px;color:#aaa;">Date : ${dateStr}</p>
+              </div>
+            </div>
+            <div style="font-size:13px;margin-bottom:16px;">
+              <p style="margin:3px 0;"><strong>Client :</strong> ${nom} (${tel})</p>
+              <p style="margin:3px 0;"><strong>Destination :</strong> ${ville}</p>
+              <p style="margin:3px 0;"><strong>Expédition :</strong> ${modeLabel}</p>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
+              <thead>
+                <tr style="background:#262626;color:#d4af37;">
+                  <th style="padding:8px;text-align:left;">Désignation</th>
+                  <th style="padding:8px;text-align:center;">Qté</th>
+                  <th style="padding:8px;text-align:right;">P.U Rendu Ouaga</th>
+                  <th style="padding:8px;text-align:right;">Total</th>
+                </tr>
+              </thead>
+              <tbody>${lignesHtml}</tbody>
+            </table>
+            <div style="background:#0d0d0d;padding:12px;border-radius:8px;font-size:13px;">
+              <p style="margin:4px 0;display:flex;justify-content:space-between;"><span>TOTAL TOUT RENDU À OUAGA :</span> <strong style="color:#d4af37;font-size:15px;">${formaterFCFA(totalFCFA)} FCFA</strong></p>
+              <p style="margin:4px 0;display:flex;justify-content:space-between;"><span>Acompte 50% à la commande (Orange/Moov Money) :</span> <strong>${formaterFCFA(acompte)} FCFA</strong></p>
+              <p style="margin:4px 0;display:flex;justify-content:space-between;"><span>Solde 50% à la réception à Ouagadougou :</span> <strong>${formaterFCFA(solde)} FCFA</strong></p>
+            </div>
+            <div style="text-align:center;margin-top:18px;">
+              <button onclick="window.print()" style="background:#d4af37;color:#000;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer;">🖨️ Imprimer / Enregistrer en PDF</button>
+            </div>
+          </div>
+        </body></html>
+      `);
+      win.document.close();
+    }
+
+    function envoyerDemandeSurMesure() {
+      const nom = document.getElementById("customNom").value.trim();
+      const qte = document.getElementById("customQte").value.trim();
+      const budget = document.getElementById("customBudget").value.trim();
+      if (!nom) return alert("Décrivez d'abord le produit que vous cherchez.");
+
+      let msg = `🔍 *DEMANDE DE SOURCING SUR MESURE - TKM GLOBAL TRADE*\n\n`;
+      msg += `• *Produit recherché :* ${nom}\n`;
+      msg += `• *Quantité souhaitée :* ${qte || "À définir"}\n`;
+      msg += `• *Budget prévu :* ${budget || "Non précisé"}\n\n`;
+      msg += `👇 Je vous joins la photo du produit ci-dessous :`;
+      envoyerVersWhatsApp("8618428670260", msg);
+    }
+
+    function ouvrirAdmin() {
+      const pin = prompt("Entrez votre code PIN Admin TKM (par défaut : 2260) :");
+      if (pin !== "2260") return alert("Code PIN incorrect.");
+
+      document.getElementById("admPrixKgAvion").value = CONFIG_TRANSPORT.prixKgAvion;
+      document.getElementById("admPrixCbmBateau").value = CONFIG_TRANSPORT.prixCbmBateau;
+      document.getElementById("admTauxYuan").value = CONFIG_TRANSPORT.tauxYuan;
+      document.getElementById("admTauxServiceYuan").value = CONFIG_TRANSPORT.tauxServiceYuan || 95;
+      document.getElementById("admAnnonceDepart").value = CONFIG_TRANSPORT.annonceDepart;
+      const joursRestants = Math.max(1, Math.round((CONFIG_TRANSPORT.dateClotureTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
+      document.getElementById("admJoursRestants").value = joursRestants;
+
+      afficherListeAdminProduits();
+      document.getElementById("adminModal").classList.remove("hidden");
+      document.getElementById("adminModal").classList.add("flex");
+    }
+
+    function fermerAdmin() {
+      document.getElementById("adminModal").classList.add("hidden");
+      document.getElementById("adminModal").classList.remove("flex");
+    }
+
+    function sauvegarderParametresTransport() {
+      CONFIG_TRANSPORT.prixKgAvion = parseFloat(document.getElementById("admPrixKgAvion").value) || 6500;
+      CONFIG_TRANSPORT.prixCbmBateau = parseFloat(document.getElementById("admPrixCbmBateau").value) || 165000;
+      CONFIG_TRANSPORT.tauxYuan = parseFloat(document.getElementById("admTauxYuan").value) || 90;
+      CONFIG_TRANSPORT.tauxServiceYuan = parseFloat(document.getElementById("admTauxServiceYuan").value) || 95;
+      CONFIG_TRANSPORT.annonceDepart = document.getElementById("admAnnonceDepart").value.trim() || "Clôture Groupage";
+      const j = parseFloat(document.getElementById("admJoursRestants").value) || 3;
+      CONFIG_TRANSPORT.dateClotureTimestamp = Date.now() + j * 24 * 60 * 60 * 1000;
+
+      localStorage.setItem("tkm_config_v3", JSON.stringify(CONFIG_TRANSPORT));
+      changerModeTransportGlobal(modeTransportGlobal);
+      alert("✅ Tous les tarifs de transport, le taux du Yuan et le compte à rebours ont été mis à jour !");
+    }
+
+    function ajouterOuMajTracking() {
+      const code = document.getElementById("admTrackCode").value.trim().toUpperCase();
+      const nom = document.getElementById("admTrackNom").value.trim() || "Groupage TKM";
+      const etape = parseInt(document.getElementById("admTrackEtape").value) || 1;
+      if (!code) return alert("Entrez un code de lot (ex: TKM-01).");
+
+      LOTS_TRACKING[code] = { nom, etape };
+      localStorage.setItem("tkm_tracking_v3", JSON.stringify(LOTS_TRACKING));
+      document.getElementById("trackingInput").value = code;
+      verifierSuiviColis();
+      alert(`✅ Le lot ${code} est maintenant à l'étape ${etape}/5 !`);
+    }
+
+    function afficherListeAdminProduits() {
+      const cont = document.getElementById("adminListeProduits");
+      cont.innerHTML = "";
+      PRODUITS.forEach(p => {
+        cont.innerHTML += `
+          <div class="flex justify-between items-center bg-neutral-900 p-2 rounded-lg border border-neutral-800">
+            <span class="truncate pr-2">${p.nom} (${p.prixYuan} ¥ | ${p.poidsKg} kg)</span>
+            <button onclick="retirerProduitAdmin(${p.id})" class="bg-red-600/20 text-red-400 border border-red-600/40 px-2.5 py-1 rounded text-[11px] whitespace-nowrap">
+              Retirer
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    function retirerProduitAdmin(id) {
+      PRODUITS = PRODUITS.filter(p => p.id !== id);
+      localStorage.setItem("tkm_produits_v3", JSON.stringify(PRODUITS));
+      afficherListeAdminProduits();
+      afficherProduits();
+    }
+
+    function ajouterProduitAdmin() {
+      const nom = document.getElementById("newNom").value.trim();
+      const categorie = document.getElementById("newCat").value;
+      const prixYuan = parseFloat(document.getElementById("newPrixYuan").value);
+      const margeFCFA = parseFloat(document.getElementById("newMargeFCFA").value) || 500;
+      const poidsKg = parseFloat(document.getElementById("newPoidsKg").value) || 0.2;
+      const volumeCbm = parseFloat(document.getElementById("newVolumeCbm").value) || (poidsKg * 0.004);
+      const moq = parseInt(document.getElementById("newMoq").value) || 10;
+      const prixReventeOuaga = parseFloat(document.getElementById("newReventeOuaga").value) || 5000;
+      const videoUrl = document.getElementById("newVideoUrl").value.trim();
+      const fileInput = document.getElementById("newPhotoFile");
+      const urlInput = document.getElementById("newPhotoUrl").value.trim();
+
+      if (!nom || isNaN(prixYuan)) {
+        return alert("Veuillez renseigner au moins le nom du produit et son prix en Yuan.");
+      }
+
+      const enregistrerProduit = (imageSrc) => {
+        const nouveau = {
+          id: Date.now(),
+          nom,
+          categorie,
+          image: imageSrc || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",
+          videoUrl,
+          prixYuan,
+          margeFCFA,
+          poidsKg,
+          volumeCbm,
+          moq,
+          prixReventeOuaga,
+          groupageReserve: Math.floor(moq * 1.5),
+          groupageObjectif: moq * 5
+        };
+        PRODUITS.unshift(nouveau);
+        localStorage.setItem("tkm_produits_v3", JSON.stringify(PRODUITS));
+        afficherListeAdminProduits();
+        afficherProduits();
+        alert("✅ Produit ajouté avec succès !");
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) { enregistrerProduit(e.target.result); };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        enregistrerProduit(urlInput);
+      }
+    }
+
+    function exporterSiteMisAJour() {
+      let htmlComplet = document.documentElement.outerHTML;
+      htmlComplet = htmlComplet.replace(
+        /let CONFIG_TRANSPORT = [\s\S]*?;\n/,
+        `let CONFIG_TRANSPORT = ${JSON.stringify(CONFIG_TRANSPORT, null, 2)};\n`
+      );
+      htmlComplet = htmlComplet.replace(
+        /let LOTS_TRACKING = [\s\S]*?;\n/,
+        `let LOTS_TRACKING = ${JSON.stringify(LOTS_TRACKING, null, 2)};\n`
+      );
+      htmlComplet = htmlComplet.replace(
+        /let PRODUITS = [\s\S]*?\];\n/,
+        `let PRODUITS = ${JSON.stringify(PRODUITS, null, 2)};\n`
+      );
+
+      const blob = new Blob(["<!DOCTYPE html>\n" + htmlComplet], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    initialiserCategories();
+    changerModeTransportGlobal("avion");
+  </script>
+</body>
+</html>
+```
