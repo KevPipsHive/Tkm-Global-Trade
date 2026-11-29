@@ -1,10 +1,15 @@
-```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>TKM Global Trade | Grossiste Chine - Burkina (Tout Rendu à Ouaga)</title>
+  <meta name="description" content="Commandez en gros directement depuis les usines en Chine (Chengdu / Guangzhou) avec livraison et douane incluses jusqu'à Ouagadougou." />
+  <meta property="og:title" content="🇨🇳✈️🇧🇫 TKM Global Trade | Catalogue Grossiste Chine - Burkina" />
+  <meta property="og:description" content="Prix d'usine Tout Rendu à Ouaga (Avion & Bateau), Simulateur de bénéfice, Suivi de colis et Paiement Fournisseur en Yuan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tkm-global-trade.vercel.app/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
@@ -19,6 +24,20 @@
 </head>
 <body class="pb-28">
 
+  <!-- NOTIFICATION TOAST -->
+  <div id="toastNotification" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-green-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-full shadow-2xl border border-green-400 hidden items-center gap-2 transition-all">
+    <i class="fas fa-check-circle"></i> <span id="toastText">Produit ajouté au panier !</span>
+  </div>
+
+  <!-- MODAL ZOOM PHOTO PLEIN ÉCRAN -->
+  <div id="imageZoomModal" onclick="fermerZoomPhoto()" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+    <div class="relative max-w-2xl w-full text-center">
+      <button onclick="fermerZoomPhoto()" class="absolute -top-10 right-0 text-white text-3xl font-bold">&times;</button>
+      <img id="zoomedImg" src="" alt="Zoom produit" class="w-full max-h-[80vh] object-contain rounded-2xl border border-yellow-500/40" />
+      <p id="zoomedTitle" class="text-sm font-bold text-yellow-400 mt-3"></p>
+    </div>
+  </div>
+
   <!-- 1. BARRE HORLOGES EN DIRECT & COMPTE À REBOURS DE GROUPAGE -->
   <div class="bg-neutral-950 border-b border-yellow-600/30 text-[11px] py-1.5 px-3 flex flex-wrap justify-between items-center gap-2 text-gray-300">
     <div class="flex items-center gap-3">
@@ -31,10 +50,10 @@
     </div>
   </div>
 
-  <!-- 2. EN-TÊTE OFFICIEL TKM GLOBAL TRADE -->
+  <!-- 2. EN-TÊTE OFFICIEL TKM GLOBAL TRADE (Appuyer 5 fois sur le logo pour ouvrir Admin) -->
   <header class="bg-black/95 backdrop-blur border-b border-yellow-600/40 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
-      <div>
+      <div onclick="clicSecretLogoAdmin()" class="cursor-pointer select-none">
         <h1 class="text-xl md:text-2xl font-extrabold tracking-wider gold-text">TKM GLOBAL TRADE</h1>
         <p class="text-[11px] text-gray-400">IMPORT • SOURCING 1688 & PINDUODUO • PRIX RENDU À OUAGA</p>
       </div>
@@ -49,8 +68,24 @@
     </div>
   </header>
 
+  <!-- BANNIÈRE GROUPE WHATSAPP VIP -->
+  <div class="max-w-6xl mx-auto px-4 pt-3">
+    <div class="bg-gradient-to-r from-green-950/90 via-neutral-900 to-green-950/90 border border-green-500/40 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-2.5">
+        <i class="fab fa-whatsapp text-green-400 text-2xl"></i>
+        <div>
+          <p class="text-xs font-extrabold text-white">Rejoignez la Communauté des Grossistes TKM Global Trade</p>
+          <p class="text-[11px] text-gray-300">Recevez chaque jour nos pépites d'usines chinoises et les alertes d'arrivages à Ouaga.</p>
+        </div>
+      </div>
+      <button onclick="rejoindreGroupeWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg whitespace-nowrap">
+        👥 Rejoindre le Groupe VIP
+      </button>
+    </div>
+  </div>
+
   <!-- 3. BARRE D'OUTILS RAPIDES : SUIVI DE COLIS & PAIEMENT FOURNISSEUR YUAN -->
-  <section class="max-w-6xl mx-auto px-4 pt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+  <section class="max-w-6xl mx-auto px-4 pt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
     <div class="card-bg rounded-2xl p-3.5 border border-yellow-500/30">
       <div class="flex justify-between items-center mb-2">
         <span class="text-xs font-bold text-yellow-400"><i class="fas fa-box-open mr-1"></i> Suivi de Colis / Groupage en direct</span>
@@ -153,7 +188,7 @@
   </section>
 
   <!-- 9. GARANTIES & QUESTIONS FRÉQUENTES -->
-  <section class="max-w-6xl mx-auto px-4 mt-8 mb-8">
+  <section class="max-w-6xl mx-auto px-4 mt-8 mb-6">
     <h3 class="text-base font-bold gold-text mb-3"><i class="fas fa-shield-halved mr-1"></i> Garanties & Fonctionnement TKM Global Trade</h3>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
       <div class="card-bg p-4 rounded-xl">
@@ -175,10 +210,13 @@
     </div>
   </section>
 
-  <!-- BOUTON FLOTTANT ADMIN MOBILE -->
-  <button onclick="ouvrirAdmin()" class="fixed bottom-20 right-4 bg-neutral-900/95 hover:bg-neutral-800 text-yellow-400 border border-yellow-500/60 px-3.5 py-2 rounded-full text-xs font-bold shadow-lg z-40">
-    ⚙️ Admin TKM
-  </button>
+  <!-- PIED DE PAGE AVEC ACCÈS ADMIN DISCRET -->
+  <footer class="max-w-6xl mx-auto px-4 py-6 border-t border-neutral-900 text-center text-[11px] text-gray-500">
+    <p>© TKM Global Trade — Chengdu (Chine) & Ouagadougou (Burkina Faso)</p>
+    <button onclick="ouvrirAdmin()" class="mt-2 text-neutral-700 hover:text-yellow-500 transition">
+      <i class="fas fa-lock"></i> Gestion Catalogue
+    </button>
+  </footer>
 
   <!-- BARRE PANIER FLOTTANTE -->
   <div id="cartBar" class="fixed bottom-0 left-0 right-0 bg-neutral-950 border-t-2 border-yellow-500 p-3.5 z-50 hidden">
@@ -231,7 +269,7 @@
       </div>
 
       <div class="mb-3">
-        <p class="text-[11px] text-gray-400 mb-1">📋 Aperçu du message qui s'affichera dans la discussion WhatsApp :</p>
+        <p class="text-[11px] text-gray-400 mb-1">📋 Aperçu du message automatique pour WhatsApp :</p>
         <pre id="whatsappPreviewBox" class="bg-neutral-950 border border-neutral-800 rounded-xl p-2.5 text-[10px] text-green-300 whitespace-pre-wrap max-h-32 overflow-y-auto font-sans"></pre>
       </div>
 
@@ -260,7 +298,7 @@
       </div>
 
       <div class="bg-black/60 p-3.5 rounded-xl border border-yellow-600/30 mb-4">
-        <h4 class="text-xs font-bold text-yellow-400 uppercase mb-2">1. Tarifs Transport, Taux Yuan & Clôture Groupage</h4>
+        <h4 class="text-xs font-bold text-yellow-400 uppercase mb-2">1. Tarifs Transport, Taux Yuan & Lien Groupe WhatsApp</h4>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mb-2.5">
           <div>
             <label class="text-gray-400 block mb-1">✈️ Avion (F/Kg)</label>
@@ -279,7 +317,7 @@
             <input id="admTauxServiceYuan" type="number" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-green-400 font-bold" />
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-2.5">
           <div>
             <label class="text-gray-400 block mb-1">📢 Texte Compte à rebours</label>
             <input id="admAnnonceDepart" type="text" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white" />
@@ -288,6 +326,10 @@
             <label class="text-gray-400 block mb-1">⏳ Jours restants avant clôture</label>
             <input id="admJoursRestants" type="number" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white" />
           </div>
+        </div>
+        <div class="text-xs mb-3">
+          <label class="text-gray-400 block mb-1">🔗 Lien d'invitation de ton Groupe WhatsApp VIP (optionnel)</label>
+          <input id="admLienGroupe" type="text" placeholder="https://chat.whatsapp.com/..." class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white" />
         </div>
         <button onclick="sauvegarderParametresTransport()" class="gold-gradient text-black font-bold px-4 py-2 rounded-lg text-xs w-full">
           ✅ Enregistrer & Recalculer tous les prix Rendu Ouaga
@@ -313,7 +355,7 @@
       </div>
 
       <div class="bg-black/60 p-3.5 rounded-xl border border-neutral-800 mb-4">
-        <h4 class="text-xs font-bold text-green-400 uppercase mb-2">3. Ajouter un Produit au Catalogue</h4>
+        <h4 class="text-xs font-bold text-green-400 uppercase mb-2">3. Ajouter un Produit au Catalogue (Compression HD auto)</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-2">
           <input id="newNom" type="text" placeholder="Nom du produit *" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
           <select id="newCat" class="bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white"></select>
@@ -326,7 +368,7 @@
         </div>
         <div class="text-xs mb-2.5 space-y-2">
           <input id="newVideoUrl" type="text" placeholder="🎥 Lien vidéo TikTok / Pinduoduo / YouTube (optionnel)" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
-          <label class="text-gray-400 block">📸 Photo du produit (depuis la galerie de ton téléphone ou lien) :</label>
+          <label class="text-gray-400 block">📸 Photo du produit (depuis la galerie de ton iPhone ou lien) :</label>
           <input id="newPhotoFile" type="file" accept="image/*" class="w-full text-xs text-gray-300" />
           <input id="newPhotoUrl" type="text" placeholder="Ou colle un lien d'image (optionnel)" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white" />
         </div>
@@ -340,9 +382,13 @@
         <div id="adminListeProduits" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
       </div>
 
-      <div class="bg-yellow-950/30 border border-yellow-500/50 p-3.5 rounded-xl text-center">
-        <button onclick="exporterSiteMisAJour()" class="gold-gradient text-black font-extrabold px-5 py-2.5 rounded-xl text-xs w-full">
-          📥 Télécharger le fichier du site mis à jour (index.html)
+      <div class="bg-yellow-950/30 border border-yellow-500/50 p-3.5 rounded-xl text-center space-y-2">
+        <p class="text-[11px] text-gray-300">Pour que tous vos clients sur <strong>tkm-global-trade.vercel.app</strong> voient vos nouveaux produits, copiez le code ci-dessous et collez-le dans votre fichier <code>index.html</code> sur GitHub :</p>
+        <button onclick="copierCodePourGitHub()" class="gold-gradient text-black font-extrabold px-5 py-2.5 rounded-xl text-xs w-full">
+          📋 Copier le code complet mis à jour pour GitHub
+        </button>
+        <button onclick="exporterSiteMisAJour()" class="bg-neutral-800 text-gray-300 font-bold px-4 py-2 rounded-xl text-xs w-full">
+          📥 Ou télécharger le fichier index.html
         </button>
       </div>
     </div>
@@ -367,21 +413,29 @@
       "🎉 Déco, Mariage & Emballages"
     ];
 
-    let CONFIG_TRANSPORT = JSON.parse(localStorage.getItem("tkm_config_v3")) || {
+    let CONFIG_TRANSPORT = JSON.parse(localStorage.getItem("tkm_config_v4")) || {
       prixKgAvion: 6500,
       prixCbmBateau: 165000,
       tauxYuan: 90,
       tauxServiceYuan: 95,
       annonceDepart: "Clôture Groupage Avion #01",
-      dateClotureTimestamp: Date.now() + 3 * 24 * 60 * 60 * 1000
+      dateClotureTimestamp: 1780000000000,
+      lienGroupeWhatsApp: ""
     };
 
-    let LOTS_TRACKING = JSON.parse(localStorage.getItem("tkm_tracking_v3")) || {
+    if (!localStorage.getItem("tkm_cloture_fixe")) {
+      localStorage.setItem("tkm_cloture_fixe", String(Date.now() + 4 * 24 * 60 * 60 * 1000));
+    }
+    if (CONFIG_TRANSPORT.dateClotureTimestamp === 1780000000000) {
+      CONFIG_TRANSPORT.dateClotureTimestamp = parseInt(localStorage.getItem("tkm_cloture_fixe"));
+    }
+
+    let LOTS_TRACKING = JSON.parse(localStorage.getItem("tkm_tracking_v4")) || {
       "TKM-01": { nom: "Groupage Avion Express #01", etape: 4 },
       "TKM-02": { nom: "Conteneur Groupage Bateau #02", etape: 2 }
     };
 
-    let PRODUITS = JSON.parse(localStorage.getItem("tkm_produits_v3")) || [
+    let PRODUITS = JSON.parse(localStorage.getItem("tkm_produits_v4")) || [
       {
         id: 1,
         nom: "Écouteurs Sans Fil Bluetooth Pro TWS",
@@ -478,9 +532,49 @@
     let categorieActive = "Tous";
     let budgetActif = 0;
     let panier = {};
+    let compteurClicLogo = 0;
+    let timerClicLogo = null;
 
     function formaterFCFA(n) {
       return Math.round(n).toLocaleString("fr-FR");
+    }
+
+    function afficherToast(texte) {
+      const toast = document.getElementById("toastNotification");
+      document.getElementById("toastText").textContent = texte;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2600);
+    }
+
+    function ouvrirZoomPhoto(id) {
+      const p = PRODUITS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("zoomedImg").src = p.image;
+      document.getElementById("zoomedTitle").textContent = p.nom;
+      const modal = document.getElementById("imageZoomModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function fermerZoomPhoto() {
+      const modal = document.getElementById("imageZoomModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function clicSecretLogoAdmin() {
+      compteurClicLogo++;
+      clearTimeout(timerClicLogo);
+      if (compteurClicLogo >= 5) {
+        compteurClicLogo = 0;
+        ouvrirAdmin();
+      } else {
+        timerClicLogo = setTimeout(() => { compteurClicLogo = 0; }, 1800);
+      }
     }
 
     function envoyerVersWhatsApp(numero, texteMessage) {
@@ -489,6 +583,15 @@
       }
       const url = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(texteMessage)}`;
       window.location.href = url;
+    }
+
+    function rejoindreGroupeWhatsApp() {
+      if (CONFIG_TRANSPORT.lienGroupeWhatsApp && CONFIG_TRANSPORT.lienGroupeWhatsApp.startsWith("http")) {
+        window.open(CONFIG_TRANSPORT.lienGroupeWhatsApp, "_blank");
+      } else {
+        const msg = `Bonjour *TKM Global Trade* 👋,\nJe souhaite rejoindre votre Groupe WhatsApp VIP de grossistes Chine-Burkina pour suivre les arrivages et les précommandes.`;
+        envoyerVersWhatsApp("22644531249", msg);
+      }
     }
 
     function contactDirectHeader(numero) {
@@ -563,7 +666,7 @@
       const marge = estSuperGros ? Math.round(p.margeFCFA * 0.8) : p.margeFCFA;
       const coutTransport = modeTransportGlobal === "avion"
         ? p.poidsKg * CONFIG_TRANSPORT.prixKgAvion
-        : p.volumeCbm * CONFIG_TRANSPORT.prixCbmBateau;
+        : Math.max(150, p.volumeCbm * CONFIG_TRANSPORT.prixCbmBateau);
 
       return Math.ceil((coutAchatFCFA + marge + coutTransport) / 50) * 50;
     }
@@ -626,6 +729,13 @@
       afficherProduits();
     }
 
+    function changerQteCarte(id, delta, moq) {
+      const input = document.getElementById(`qte-${id}`);
+      if (!input) return;
+      const valActuelle = parseInt(input.value) || moq;
+      input.value = Math.max(moq, valActuelle + delta);
+    }
+
     function afficherProduits() {
       document.getElementById("banniereDepart").textContent = CONFIG_TRANSPORT.annonceDepart;
       document.getElementById("labelTauxServiceYuan").textContent = `1 ¥ = ${CONFIG_TRANSPORT.tauxServiceYuan || 95} F`;
@@ -664,10 +774,10 @@
         }
 
         const boutonVideo = p.videoUrl
-          ? `<a href="${p.videoUrl}" target="_blank" class="absolute bottom-2 left-2 bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1 shadow">
+          ? `<a href="${p.videoUrl}" target="_blank" onclick="event.stopPropagation()" class="absolute bottom-2 left-2 bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1 shadow">
                <i class="fas fa-play"></i> Voir vidéo réelle
              </a>`
-          : `<button onclick="demanderVideoProduit('${p.nom.replace(/'/g, "\\'")}')" class="absolute bottom-2 left-2 bg-black/80 hover:bg-black text-yellow-400 border border-yellow-500/40 text-[10px] font-semibold px-2 py-0.5 rounded flex items-center gap-1">
+          : `<button onclick="event.stopPropagation(); demanderVideoProduit('${p.nom.replace(/'/g, "\\'")}')" class="absolute bottom-2 left-2 bg-black/80 hover:bg-black text-yellow-400 border border-yellow-500/40 text-[10px] font-semibold px-2 py-0.5 rounded flex items-center gap-1">
                🎥 Vidéo sur demande
              </button>`;
 
@@ -676,10 +786,13 @@
         grille.innerHTML += `
           <div class="card-bg rounded-2xl overflow-hidden flex flex-col justify-between transition">
             <div>
-              <div class="relative h-48 bg-neutral-900">
-                <img src="${p.image}" alt="${p.nom}" class="w-full h-full object-cover" />
+              <div class="relative h-48 bg-neutral-900 cursor-pointer" onclick="ouvrirZoomPhoto(${p.id})">
+                <img src="${p.image}" alt="${p.nom}" loading="lazy" class="w-full h-full object-cover" />
                 <span class="absolute top-2.5 left-2.5 bg-black/85 text-yellow-400 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-yellow-500/40">
                   ${p.categorie}
+                </span>
+                <span class="absolute top-2.5 right-2.5 bg-black/75 text-white text-[10px] px-2 py-1 rounded-lg">
+                  <i class="fas fa-magnifying-glass-plus"></i> Zoom
                 </span>
                 ${boutonVideo}
                 <span class="absolute bottom-2 right-2 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">
@@ -720,11 +833,15 @@
             </div>
 
             <div class="p-4 pt-0 space-y-2">
-              <div class="flex items-center gap-1.5">
-                <input id="qte-${p.id}" type="number" min="${p.moq}" value="${p.moq}"
-                  class="w-14 bg-neutral-900 border border-neutral-700 rounded-xl px-1.5 py-2 text-center text-xs text-white font-bold" />
+              <div class="flex items-center gap-1">
+                <div class="flex items-center bg-neutral-900 border border-neutral-700 rounded-xl overflow-hidden">
+                  <button onclick="changerQteCarte(${p.id}, -5, ${p.moq})" class="px-2 py-2 text-xs text-gray-300 hover:bg-neutral-800 font-bold">-</button>
+                  <input id="qte-${p.id}" type="number" min="${p.moq}" value="${p.moq}"
+                    class="w-11 bg-transparent text-center text-xs text-white font-bold focus:outline-none" />
+                  <button onclick="changerQteCarte(${p.id}, 5, ${p.moq})" class="px-2 py-2 text-xs text-yellow-400 hover:bg-neutral-800 font-bold">+</button>
+                </div>
                 <button onclick="commanderProduitDirectWhatsApp(${p.id})" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-extrabold py-2 px-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
-                  <i class="fab fa-whatsapp text-sm"></i> Commander sur WhatsApp
+                  <i class="fab fa-whatsapp text-sm"></i> Commander
                 </button>
                 <button onclick="ajouterAuPanier(${p.id})" title="Ajouter au panier" class="gold-gradient text-black font-extrabold py-2 px-2.5 rounded-xl text-xs">
                   <i class="fas fa-cart-plus"></i>
@@ -782,7 +899,7 @@
       const p = PRODUITS.find(x => x.id === id);
       const texte = `✨ *DISPONIBLE SUR COMMANDE : ${p.nom}* ✨\n\n✅ Qualité supérieure vérifiée\n💰 *Prix : ${formaterFCFA(p.prixReventeOuaga)} FCFA*\n📍 Livraison à Ouagadougou\n\n📲 Écrivez-moi en privé pour réserver votre pièce !`;
       navigator.clipboard.writeText(texte).then(() => {
-        alert("✅ Fiche revendeur copiée ! Collez-la sur votre Statut WhatsApp avec la photo du produit.");
+        afficherToast("📲 Fiche revendeur copiée pour votre Statut !");
       });
     }
 
@@ -791,6 +908,20 @@
       const qte = Math.max(p.moq, parseInt(document.getElementById(`qte-${id}`).value) || p.moq);
       panier[id] = (panier[id] || 0) + qte;
       mettreAJourPanierUI();
+      afficherToast(`✅ ${qte} × ${p.nom.slice(0, 22)}... ajoutés au panier !`);
+    }
+
+    function modifierQtePanier(id, delta) {
+      const p = PRODUITS.find(x => x.id === id);
+      if (!p || !panier[id]) return;
+      const nouvelleQte = panier[id] + delta;
+      if (nouvelleQte < p.moq) {
+        delete panier[id];
+      } else {
+        panier[id] = nouvelleQte;
+      }
+      mettreAJourPanierUI();
+      if (Object.keys(panier).length > 0) ouvrirModalPanier();
     }
 
     function supprimerDuPanier(id) {
@@ -892,12 +1023,16 @@
         if (!p) continue;
         const prixUnitaire = calculerPrixRenduOuaga(p, qte >= 50);
         liste.innerHTML += `
-          <div class="flex justify-between items-center bg-black/60 p-2.5 rounded-xl border border-neutral-800">
-            <div>
+          <div class="flex justify-between items-center bg-black/60 p-2.5 rounded-xl border border-neutral-800 gap-2">
+            <div class="flex-1">
               <p class="font-bold text-white">${p.nom}</p>
               <p class="text-gray-400">${qte} pcs × ${formaterFCFA(prixUnitaire)} F = <span class="text-yellow-400 font-bold">${formaterFCFA(qte * prixUnitaire)} FCFA</span></p>
             </div>
-            <button onclick="supprimerDuPanier(${p.id})" class="text-red-400 px-2"><i class="fas fa-trash"></i></button>
+            <div class="flex items-center gap-1">
+              <button onclick="modifierQtePanier(${p.id}, -5)" class="bg-neutral-800 text-white px-2 py-1 rounded">-5</button>
+              <button onclick="modifierQtePanier(${p.id}, 5)" class="bg-neutral-800 text-yellow-400 px-2 py-1 rounded">+5</button>
+              <button onclick="supprimerDuPanier(${p.id})" class="text-red-400 px-1.5"><i class="fas fa-trash"></i></button>
+            </div>
           </div>
         `;
       }
@@ -1012,7 +1147,7 @@
     }
 
     function ouvrirAdmin() {
-      const pin = prompt("Entrez votre code PIN Admin TKM (par défaut : 2260) :");
+      const pin = prompt("Entrez votre code PIN Admin TKM :");
       if (pin !== "2260") return alert("Code PIN incorrect.");
 
       document.getElementById("admPrixKgAvion").value = CONFIG_TRANSPORT.prixKgAvion;
@@ -1020,6 +1155,7 @@
       document.getElementById("admTauxYuan").value = CONFIG_TRANSPORT.tauxYuan;
       document.getElementById("admTauxServiceYuan").value = CONFIG_TRANSPORT.tauxServiceYuan || 95;
       document.getElementById("admAnnonceDepart").value = CONFIG_TRANSPORT.annonceDepart;
+      document.getElementById("admLienGroupe").value = CONFIG_TRANSPORT.lienGroupeWhatsApp || "";
       const joursRestants = Math.max(1, Math.round((CONFIG_TRANSPORT.dateClotureTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
       document.getElementById("admJoursRestants").value = joursRestants;
 
@@ -1039,12 +1175,14 @@
       CONFIG_TRANSPORT.tauxYuan = parseFloat(document.getElementById("admTauxYuan").value) || 90;
       CONFIG_TRANSPORT.tauxServiceYuan = parseFloat(document.getElementById("admTauxServiceYuan").value) || 95;
       CONFIG_TRANSPORT.annonceDepart = document.getElementById("admAnnonceDepart").value.trim() || "Clôture Groupage";
+      CONFIG_TRANSPORT.lienGroupeWhatsApp = document.getElementById("admLienGroupe").value.trim();
       const j = parseFloat(document.getElementById("admJoursRestants").value) || 3;
       CONFIG_TRANSPORT.dateClotureTimestamp = Date.now() + j * 24 * 60 * 60 * 1000;
 
-      localStorage.setItem("tkm_config_v3", JSON.stringify(CONFIG_TRANSPORT));
+      localStorage.setItem("tkm_cloture_fixe", String(CONFIG_TRANSPORT.dateClotureTimestamp));
+      localStorage.setItem("tkm_config_v4", JSON.stringify(CONFIG_TRANSPORT));
       changerModeTransportGlobal(modeTransportGlobal);
-      alert("✅ Tous les tarifs de transport, le taux du Yuan et le compte à rebours ont été mis à jour !");
+      afficherToast("✅ Tarifs & paramètres mis à jour !");
     }
 
     function ajouterOuMajTracking() {
@@ -1054,10 +1192,10 @@
       if (!code) return alert("Entrez un code de lot (ex: TKM-01).");
 
       LOTS_TRACKING[code] = { nom, etape };
-      localStorage.setItem("tkm_tracking_v3", JSON.stringify(LOTS_TRACKING));
+      localStorage.setItem("tkm_tracking_v4", JSON.stringify(LOTS_TRACKING));
       document.getElementById("trackingInput").value = code;
       verifierSuiviColis();
-      alert(`✅ Le lot ${code} est maintenant à l'étape ${etape}/5 !`);
+      afficherToast(`✅ Lot ${code} mis à jour (Étape ${etape}/5)`);
     }
 
     function afficherListeAdminProduits() {
@@ -1077,9 +1215,28 @@
 
     function retirerProduitAdmin(id) {
       PRODUITS = PRODUITS.filter(p => p.id !== id);
-      localStorage.setItem("tkm_produits_v3", JSON.stringify(PRODUITS));
+      localStorage.setItem("tkm_produits_v4", JSON.stringify(PRODUITS));
       afficherListeAdminProduits();
       afficherProduits();
+    }
+
+    function compresserImageFichier(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 600;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.75));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function ajouterProduitAdmin() {
@@ -1116,22 +1273,20 @@
           groupageObjectif: moq * 5
         };
         PRODUITS.unshift(nouveau);
-        localStorage.setItem("tkm_produits_v3", JSON.stringify(PRODUITS));
+        localStorage.setItem("tkm_produits_v4", JSON.stringify(PRODUITS));
         afficherListeAdminProduits();
         afficherProduits();
-        alert("✅ Produit ajouté avec succès !");
+        afficherToast("✅ Produit ajouté au catalogue !");
       };
 
       if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(e) { enregistrerProduit(e.target.result); };
-        reader.readAsDataURL(fileInput.files[0]);
+        compresserImageFichier(fileInput.files[0], enregistrerProduit);
       } else {
         enregistrerProduit(urlInput);
       }
     }
 
-    function exporterSiteMisAJour() {
+    function genererHtmlCompletMisAJour() {
       let htmlComplet = document.documentElement.outerHTML;
       htmlComplet = htmlComplet.replace(
         /let CONFIG_TRANSPORT = [\s\S]*?;\n/,
@@ -1145,8 +1300,19 @@
         /let PRODUITS = [\s\S]*?\];\n/,
         `let PRODUITS = ${JSON.stringify(PRODUITS, null, 2)};\n`
       );
+      return "<!DOCTYPE html>\n" + htmlComplet;
+    }
 
-      const blob = new Blob(["<!DOCTYPE html>\n" + htmlComplet], { type: "text/html" });
+    function copierCodePourGitHub() {
+      const code = genererHtmlCompletMisAJour();
+      navigator.clipboard.writeText(code).then(() => {
+        alert("✅ Code complet copié dans votre presse-papiers !\n\nAllez maintenant sur votre fichier index.html dans GitHub, collez-le et appuyez sur 'Commit changes' : votre site Vercel sera mis à jour pour tous vos clients en 10 secondes !");
+      });
+    }
+
+    function exporterSiteMisAJour() {
+      const code = genererHtmlCompletMisAJour();
+      const blob = new Blob([code], { type: "text/html" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "index.html";
@@ -1158,4 +1324,3 @@
   </script>
 </body>
 </html>
-```
